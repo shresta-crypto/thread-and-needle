@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Inquiry | Thread &amp; Needle</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand-name">Thread &amp; Needle</a>
+            <button type="button" class="menu-toggle" id="menu-toggle">Menu</button>
+            <nav class="navbar" id="navbar">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services &amp; Prices</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Contact &amp; Stitching Inquiry</h1>
+                <p class="readable-text">Send your garment details below or check our anonymous placeholder shop hours and location.</p>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="container two-col-grid">
+                <div class="form-card">
+                    <h2>Send a Stitching Inquiry</h2>
+                    <p class="readable-text">Fill out this quick form and we will confirm turnaround time and pricing.</p>
+
+                    <form id="contact-form" action="mailto:threadandneedle@example.com" method="post">
+                        <div class="form-group">
+                            <label for="customer-name">Your Name</label>
+                            <input type="text" id="customer-name" name="customerName" required minlength="2" maxlength="50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-email">Email Address</label>
+                            <input type="email" id="customer-email" name="customerEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number</label>
+                            <input type="text" id="customer-phone" name="customerPhone" required minlength="10" maxlength="15">
+                        </div>
+
+                        <div class="form-group">
+                            <p class="field-heading">What do you need stitched?</p>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="garmentType" value="Blouse" checked> Blouse</label>
+                                <label class="radio-label"><input type="radio" name="garmentType" value="Kurti or Suit"> Kurti / Suit</label>
+                                <label class="radio-label"><input type="radio" name="garmentType" value="Lehenga"> Lehenga</label>
+                                <label class="radio-label"><input type="radio" name="garmentType" value="Materials or Saree"> Materials / Saree</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="design-notes">Fabric or Design Notes</label>
+                            <input type="text" id="design-notes" name="designNotes" required minlength="5" maxlength="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="need-lining" name="needLining" value="Yes">
+                                I also need lining fabric or dress material from the shop
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="validate-btn">Check &amp; Preview Inquiry</button>
+                            <button type="submit" class="btn btn-secondary">Send via Email App</button>
+                        </div>
+                    </form>
+
+                    <div id="form-feedback" class="feedback-box hidden-box"></div>
+                </div>
+
+                <div>
+                    <div class="info-highlight-box">
+                        <h2>Shop Details (Anonymous)</h2>
+                        <p><strong>Business Name:</strong> Thread &amp; Needle</p>
+                        <p><strong>Address:</strong> [TO REPLACE: Shop No., Street Name, Locality]</p>
+                        <p><strong>Phone / WhatsApp:</strong> [TO REPLACE: +91 XXXXX XXXXX]</p>
+                        <p><strong>Email:</strong> [TO REPLACE: threadandneedle@example.com]</p>
+                        <hr class="divider">
+                        <h3>Opening Hours</h3>
+                        <table class="hours-table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Hours</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Monday - Saturday</td>
+                                    <td>[TO REPLACE: 10:00 AM - 8:00 PM]</td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday</td>
+                                    <td>[TO REPLACE: Closed / By Appointment]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="map-action">
+                            <a href="https://maps.google.com" class="btn btn-secondary">Open Location in Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <p class="footer-brand">Thread &amp; Needle</p>
+                <p>Custom ladies' tailoring, dress materials, and sarees crafted with care.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services &amp; Price List</a></li>
+                    <li><a href="contact.html">Contact &amp; Inquiry</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Visit &amp; Contact</h3>
+                <p>Address: [TO REPLACE: Shop Address]</p>
+                <p>Phone: [TO REPLACE: +91 XXXXX XXXXX]</p>
+                <p>Hours: [TO REPLACE: Mon - Sat, 10 AM - 8 PM]</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Thread &amp; Needle Tailoring. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
