@@ -76,64 +76,79 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // 3. Contact Form Validation & Inquiry Preview on Contact Page
+    // 3. Contact Form: Validation, Preview & WhatsApp Send
+    // IMPORTANT: replace the X's below with the shop's real WhatsApp number (digits only, with 91 first).
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
     const validateBtn = document.getElementById("validate-btn");
+    const sendBtn = document.getElementById("send-btn");
     const feedbackBox = document.getElementById("form-feedback");
+
+    function checkInquiry() {
+        const nameValue = document.getElementById("customer-name").value.trim();
+        const emailValue = document.getElementById("customer-email").value.trim();
+        const phoneValue = document.getElementById("customer-phone").value.trim();
+        const notesValue = document.getElementById("design-notes").value.trim();
+        const liningCheckbox = document.getElementById("need-lining");
+        const garmentRadios = document.querySelectorAll("input[name='garmentType']");
+
+        let selectedGarment = "Blouse";
+        for (let i = 0; i < garmentRadios.length; i++) {
+            if (garmentRadios[i].checked) {
+                selectedGarment = garmentRadios[i].value;
+            }
+        }
+
+        feedbackBox.classList.remove("hidden-box");
+
+        let error = "";
+        if (nameValue.length < 2) {
+            error = "Please enter your name (at least 2 characters).";
+        } else if (emailValue.indexOf("@") === -1 || emailValue.indexOf(".") === -1) {
+            error = "Please enter a valid email address.";
+        } else if (phoneValue.length < 10) {
+            error = "Please enter a valid 10-digit phone number.";
+        } else if (notesValue.length < 5) {
+            error = "Please add a short note about your fabric or design (at least 5 characters).";
+        }
+
+        if (error !== "") {
+            feedbackBox.classList.add("feedback-error");
+            feedbackBox.textContent = error;
+            return null;
+        }
+
+        let liningText = "No extra fabric needed";
+        if (liningCheckbox.checked) {
+            liningText = "Needs lining or shop fabric";
+        }
+
+        feedbackBox.classList.remove("feedback-error");
+        return { name: nameValue, email: emailValue, phone: phoneValue, garment: selectedGarment, lining: liningText, notes: notesValue };
+    }
 
     if (validateBtn && feedbackBox) {
         validateBtn.addEventListener("click", function () {
-            const nameInput = document.getElementById("customer-name");
-            const emailInput = document.getElementById("customer-email");
-            const phoneInput = document.getElementById("customer-phone");
-            const notesInput = document.getElementById("design-notes");
-            const liningCheckbox = document.getElementById("need-lining");
-            const garmentRadios = document.querySelectorAll("input[name='garmentType']");
-
-            const nameValue = nameInput.value.trim();
-            const emailValue = emailInput.value.trim();
-            const phoneValue = phoneInput.value.trim();
-            const notesValue = notesInput.value.trim();
-
-            let selectedGarment = "Blouse";
-            for (let i = 0; i < garmentRadios.length; i++) {
-                if (garmentRadios[i].checked) {
-                    selectedGarment = garmentRadios[i].value;
-                }
+            const data = checkInquiry();
+            if (data) {
+                feedbackBox.textContent = `Ready to send! Summary for ${data.name}: ${data.garment} (${data.lining}) — "${data.notes}". Click "Send on WhatsApp" to complete your inquiry.`;
             }
+        });
+    }
 
-            feedbackBox.classList.remove("hidden-box");
-
-            if (nameValue.length < 2) {
-                feedbackBox.classList.add("feedback-error");
-                feedbackBox.textContent = "Please enter your name (at least 2 characters).";
+    if (sendBtn && feedbackBox) {
+        sendBtn.addEventListener("click", function () {
+            const data = checkInquiry();
+            if (!data) {
                 return;
             }
-
-            if (emailValue.indexOf("@") === -1 || emailValue.indexOf(".") === -1) {
-                feedbackBox.classList.add("feedback-error");
-                feedbackBox.textContent = "Please enter a valid email address.";
-                return;
-            }
-
-            if (phoneValue.length < 10) {
-                feedbackBox.classList.add("feedback-error");
-                feedbackBox.textContent = "Please enter a valid 10-digit phone number.";
-                return;
-            }
-
-            if (notesValue.length < 5) {
-                feedbackBox.classList.add("feedback-error");
-                feedbackBox.textContent = "Please add a short note about your fabric or design (at least 5 characters).";
-                return;
-            }
-
-            let liningText = "No extra fabric needed";
-            if (liningCheckbox.checked) {
-                liningText = "Needs lining or shop fabric";
-            }
-
-            feedbackBox.classList.remove("feedback-error");
-            feedbackBox.textContent = `Ready to send! Summary for ${nameValue}: ${selectedGarment} (${liningText}) — "${notesValue}". Click "Send via Email App" to complete your inquiry.`;
+            const message = "Hello Thread & Needle, I would like to inquire about stitching.\n" +
+                "Name: " + data.name + "\n" +
+                "Phone: " + data.phone + "\n" +
+                "Email: " + data.email + "\n" +
+                "Item: " + data.garment + " (" + data.lining + ")\n" +
+                "Notes: " + data.notes;
+            window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
         });
     }
 });
